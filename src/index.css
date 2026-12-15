@@ -1,0 +1,181 @@
+/* Riso print theme's label font; the other fonts ship with the page styles. */
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* ---------- base reset ----------
+   The wrapped styles were built on Tailwind's preflight in Career Covered;
+   these are the parts of it they rely on. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border: 0 solid currentColor;
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  line-height: 1.55;
+  background: #1a1a1f;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+  color: #9ca3af;
+}
+button,
+[role='button'] {
+  cursor: pointer;
+}
+:disabled {
+  cursor: default;
+}
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  vertical-align: middle;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none;
+}
+
+/* ---------- toasts (rendered outside the themed page) ---------- */
+.wrapped-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 24rem;
+  padding: 10px 12px 10px 16px;
+  border: 2px solid #f5efe4;
+  border-radius: 16px;
+  background: #0c0b10;
+  color: #f5efe4;
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 5px 5px 0 #7a5cff;
+  pointer-events: auto;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.wrapped-toast.is-error {
+  border-color: #ff3d8b;
+  box-shadow: 5px 5px 0 #ff3d8b;
+}
+.wrapped-toast.is-success {
+  border-color: #c8f43a;
+}
+.wrapped-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+.wrapped-toast-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.wrapped-toast.is-error .wrapped-toast-icon {
+  color: #ff3d8b;
+}
+.wrapped-toast.is-success .wrapped-toast-icon {
+  color: #c8f43a;
+}
+.wrapped-toast-message {
+  flex: 1;
+}
+.wrapped-toast-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: rgb(245 239 228 / 0.6);
+}
+.wrapped-toast-close:hover {
+  color: #f5efe4;
+}
+.wrapped-toast-close svg {
+  width: 12px;
+  height: 12px;
+}

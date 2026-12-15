@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useLocalStorageState } from 'hooks/useLocalStorageState';
+import { useLocalStorageState } from './useLocalStorageState';
 import {
   getLocalStorageItem,
   setLocalStorageItem,
-} from 'utils/localStorageUtils';
+} from '../utils/localStorageUtils';
 import {
   sanitizeDeckTexts,
   withCardTexts,

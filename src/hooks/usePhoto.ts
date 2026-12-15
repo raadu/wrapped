@@ -1,6 +1,6 @@
-import { showToast } from 'components/common/Toast';
-import { useLocalStorageState } from 'hooks/useLocalStorageState';
-import { getLocalStorageItem } from 'utils/localStorageUtils';
+import { showToast } from '../components/Toast';
+import { useLocalStorageState } from './useLocalStorageState';
+import { getLocalStorageItem } from '../utils/localStorageUtils';
 import { isStoredPhoto, PhotoError, preparePhoto } from '../utils/photo';
 
 export const PHOTO_STORAGE_KEY = 'wrapped_photo';

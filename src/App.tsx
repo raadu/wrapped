@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import CardGallery from './components/CardGallery';
 import CardSpotlight from './components/CardSpotlight';
@@ -6,7 +6,6 @@ import CardToolDialog from './components/CardToolDialog';
 import ConfirmDialog from './components/ConfirmDialog';
 import ExportButtons from './components/ExportButtons';
 import type { ExportMode } from './components/ExportDialog';
-import ExportFlow from './components/ExportFlow';
 import NameDialog from './components/NameDialog';
 import ThemePicker from './components/ThemePicker';
 import WrappedFooter from './components/WrappedFooter';
@@ -26,6 +25,10 @@ import { defaultDeckTexts } from './utils/cardTexts';
 import { orderCards } from './utils/deckState';
 import './styles/wrapped.css';
 import './styles/themes.css';
+
+// Export pulls in the PDF, zip and screenshot libraries: load it only when
+// someone opens Share or Download.
+const ExportFlow = lazy(() => import('./components/ExportFlow'));
 
 const DEFAULT_CARD_IDS = sampleDeck.cards.map((card) => card.id);
 const DEFAULT_TEXTS = defaultDeckTexts(sampleDeck);
@@ -139,13 +142,15 @@ const WrappedView = () => {
         </section>
         <WrappedFooter />
         {exportMode && (
-          <ExportFlow
-            mode={exportMode}
-            format={format}
-            deck={deck}
-            cards={sharedCards}
-            onClose={() => setExportMode(null)}
-          />
+          <Suspense fallback={null}>
+            <ExportFlow
+              mode={exportMode}
+              format={format}
+              deck={deck}
+              cards={sharedCards}
+              onClose={() => setExportMode(null)}
+            />
+          </Suspense>
         )}
         {openIndex !== -1 && (
           <CardSpotlight

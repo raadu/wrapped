@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { FaShareAlt } from 'react-icons/fa';
-import { showToast } from 'components/common/Toast';
+import { showToast } from './Toast';
 import { toFiles, type CardImage } from '../utils/exportFiles';
 import { SHARE_DATA, canShareFiles } from '../utils/shareLinks';
 

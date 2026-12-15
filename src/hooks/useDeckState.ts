@@ -1,4 +1,4 @@
-import { useLocalStorageState } from 'hooks/useLocalStorageState';
+import { useLocalStorageState } from './useLocalStorageState';
 import {
   defaultDeckState,
   normalizeAuthorName,

@@ -1,4 +1,4 @@
-import { useLocalStorageState } from 'hooks/useLocalStorageState';
+import { useLocalStorageState } from './useLocalStorageState';
 import { DEFAULT_THEME, isThemeId, type ThemeId } from '../themes';
 
 export const THEME_STORAGE_KEY = 'wrapped_theme';

@@ -3,7 +3,7 @@ import {
   getLocalStorageItem,
   setLocalStorageItem,
   removeLocalStorageItem,
-} from '../localStorageUtils';
+} from '../utils/localStorageUtils';
 
 describe('localStorageUtils', () => {
   beforeEach(() => {

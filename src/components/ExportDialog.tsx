@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { showToast } from 'components/common/Toast';
+import { showToast } from './Toast';
 import type { ExportProgress } from '../hooks/useCardExport';
 import type { CardFormat } from '../types';
 import type { CardImageSets } from '../utils/exportFiles';

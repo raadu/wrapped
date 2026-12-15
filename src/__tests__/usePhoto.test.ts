@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { showToast } from 'components/common/Toast';
+import { showToast } from '../components/Toast';
 import { usePhoto } from '../hooks/usePhoto';
 import { FAKE_JPEG, imageFile, stubPhotoPipeline } from './photoPipelineStub';
 
-vi.mock('components/common/Toast', () => ({ showToast: vi.fn() }));
+vi.mock('../components/Toast', () => ({ showToast: vi.fn() }));
 
 const STORAGE_KEY = 'cl_wrapped_photo';
 

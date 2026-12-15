@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
-import WrappedView from '../index';
+import WrappedView from '../App';
 import photoPlaceholder from '../assets/images/photo-placeholder.svg';
 import { sampleDeck } from '../data/sampleDeck';
 import { stubMeasuredResizeObserver } from './measuredResizeObserver';
@@ -377,7 +377,7 @@ describe('WrappedView card spotlight', () => {
 
     await userEvent.click(topShare);
     expect(
-      screen.getByRole('dialog', { name: 'Share your wrapped' }),
+      await screen.findByRole('dialog', { name: 'Share your wrapped' }),
     ).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
 
@@ -385,7 +385,7 @@ describe('WrappedView card spotlight', () => {
       screen.getAllByRole('button', { name: 'Download' })[1],
     );
     expect(
-      screen.getByRole('dialog', { name: 'Download all your cards' }),
+      await screen.findByRole('dialog', { name: 'Download all your cards' }),
     ).toBeInTheDocument();
   });
 
@@ -394,6 +394,7 @@ describe('WrappedView card spotlight', () => {
     await removeCard('Top countries', 'Nope, remove it');
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Share' })[0]);
+    await screen.findByRole('dialog', { name: 'Share your wrapped' });
 
     const stories = document.querySelectorAll(
       '.export-stage [data-format="story"] > .card',

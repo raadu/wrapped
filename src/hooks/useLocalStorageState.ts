@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import {
   getLocalStorageItem,
   setLocalStorageItem,
-} from 'utils/localStorageUtils';
+} from '../utils/localStorageUtils';
 
 interface UseLocalStorageStateOptions<T> {
   serialize?: (value: T) => string;

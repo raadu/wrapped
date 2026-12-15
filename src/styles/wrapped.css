@@ -53,7 +53,7 @@
   line-height: normal;
 }
 
-/* Undo the Tailwind preflight defaults the original cards were not built on. */
+/* Undo the base reset (index.css) where the original cards weren't built on it. */
 .wrapped-root img {
   display: inline;
   max-width: none;

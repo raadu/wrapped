@@ -1,4 +1,4 @@
-import { useLocalStorageState } from 'hooks/useLocalStorageState';
+import { useLocalStorageState } from './useLocalStorageState';
 import { randomMonthPick, sanitizeMonthPicks } from '../utils/monthPicks';
 
 export const MONTHS_STORAGE_KEY = 'wrapped_months';

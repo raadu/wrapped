@@ -1,13 +1,13 @@
 # Introduction
 
-Make Your Own Wrapped - turn your job-search year into shareable cards.<br/>
+**Live Link: [make-your-own-wrapped.vercel.app](https://make-your-own-wrapped.vercel.app)**
+
+Make Your Own Wrapped - turn your year's summary into shareable cards.<br/>
 Edit the text, pick a theme, then download the cards or share them on LinkedIn, Instagram, WhatsApp or Facebook.<br/>
 Everything runs in your browser. No account, no server, nothing is uploaded.
 
 Created using React.js and Vite <br/>
 Check [React Documentation](https://react.dev/learn) for help.
-
-Live Link: https://make-your-own-wrapped.vercel.app
 
 # Installation
 
